@@ -1,24 +1,8 @@
 return {
   "nvim-treesitter/nvim-treesitter",
-  build = ":TSUpdate",
-  opts = {
-    ensure_installed = {
-      "bash",
+  opts = function(_, opts)
+    vim.list_extend(opts.ensure_installed, {
       "javascript",
-      "json",
-      "lua",
-      "markdown",
-      "markdown_inline",
-      "query",
-      "regex",
-      "vim",
-      "vimdoc",
-      "yaml",
-    },
-    highlight = { enable = true },
-    indent = { enable = true },
-  },
-  config = function(_, opts)
-    require("nvim-treesitter.configs").setup(opts)
+    })
   end,
 }
