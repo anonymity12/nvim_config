@@ -8,5 +8,6 @@ vim.api.nvim_create_autocmd("FileType", {
   desc = "Keep Markdown writing free of completion and diagnostics",
   callback = function(event)
     vim.diagnostic.enable(false, { bufnr = event.buf })
+    vim.wo.spell = false
   end,
 })

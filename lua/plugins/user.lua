@@ -21,7 +21,13 @@ return {
 			"nvim-telescope/telescope-project.nvim",
 		},
 		keys = {
-			{ "<leader>fp", "<cmd>Telescope projects<cr>", desc = "Projects" },
+			{
+				"<leader>fp",
+				function()
+					require("telescope").extensions.project.project()
+				end,
+				desc = "Projects",
+			},
 		},
 		config = function(_, opts)
 			local telescope = require("telescope")
@@ -32,6 +38,19 @@ return {
 	{
 		"folke/snacks.nvim",
 		opts = {
+			picker = {
+				sources = {
+					explorer = {
+						win = {
+							list = {
+								keys = {
+									["<CR>"] = "edit_vsplit",
+								},
+							},
+						},
+					},
+				},
+			},
 			dashboard = {
 				preset = {
 					header = [[
