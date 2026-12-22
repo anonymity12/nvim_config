@@ -37,6 +37,20 @@ return {
 	},
 	{
 		"folke/snacks.nvim",
+		keys = {
+			{
+				"<leader>e",
+				function()
+					local explorer = Snacks.picker.get({ source = "explorer" })[1]
+					if explorer then
+						explorer:focus("list")
+					else
+						Snacks.explorer({ cwd = LazyVim.root(), focus = "list", enter = true })
+					end
+				end,
+				desc = "Open or focus file explorer",
+			},
+		},
 		opts = {
 			picker = {
 				sources = {
